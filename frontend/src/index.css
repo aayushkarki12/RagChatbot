@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+/* Thin, unobtrusive scrollbars for the message list (adapts to light/dark) */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: theme(colors.neutral.300) transparent;
+}
+.dark .scroll-thin {
+  scrollbar-color: theme(colors.neutral.700) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background-color: theme(colors.neutral.300);
+  border-radius: 9999px;
+}
+.dark .scroll-thin::-webkit-scrollbar-thumb {
+  background-color: theme(colors.neutral.700);
+}
+
+/* Always-dark scrollbar for the sidebar, which stays dark regardless of theme */
+.scroll-thin-dark {
+  scrollbar-width: thin;
+  scrollbar-color: theme(colors.neutral.600) transparent;
+}
+.scroll-thin-dark::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin-dark::-webkit-scrollbar-thumb {
+  background-color: theme(colors.neutral.600);
+  border-radius: 9999px;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 220ms ease-out;
+}
+
+@keyframes caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+.animate-caret {
+  animation: caret-blink 900ms steps(1) infinite;
+}
+
+@keyframes dot-pulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-dot-pulse {
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

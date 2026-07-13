@@ -1,0 +1,11 @@
+fastapi[standard]
+chromadb
+langchain
+langchain-openai
+langchain-community
+pypdf
+python-dotenv
+tiktoken
+sentence-transformers
+python-multipart
+pydantic-settings
